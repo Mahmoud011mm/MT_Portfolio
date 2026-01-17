@@ -39,11 +39,13 @@ export class About {
     ]);
 
     protected readonly interests = signal([
-        'Web Development',
-        'Cloud Computing',
-        'Machine Learning',
-        'Open Source',
+        'Front-End Development',
+        'Back-End Development',
+        'Full-Stack Development',
+        'AI Tools',
         'UI/UX Design',
+        'Open Source',
         'DevOps',
+
     ]);
 }

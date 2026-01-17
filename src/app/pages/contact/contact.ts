@@ -27,9 +27,9 @@ export class Contact {
   protected readonly isSubmitting = signal(false);
 
   protected readonly contactInfo = signal([
-    { icon: 'email', label: 'Email', value: 'your.email@example.com', link: 'mailto:your.email@example.com' },
-    { icon: 'phone', label: 'Phone', value: '+1 (234) 567-8900', link: 'tel:+12345678900' },
-    { icon: 'location_on', label: 'Location', value: 'Your City, Country', link: null },
+    { icon: 'email', label: 'Email', value: 'tourkeymahmoud@gmail.com', link: 'mailto:tourkeymahmoud@gmail.com' },
+    { icon: 'phone', label: 'Phone', value: '+201126403823', link: 'tel:+201126403823' },
+    { icon: 'location_on', label: 'Location', value: 'Cairo, Egypt ', link: null },
   ]);
 
   constructor(
@@ -47,7 +47,7 @@ export class Contact {
   onSubmit() {
     if (this.contactForm.valid) {
       this.isSubmitting.set(true);
-      
+
       // Simulate form submission
       setTimeout(() => {
         this.isSubmitting.set(false);

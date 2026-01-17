@@ -25,24 +25,24 @@
 
                 <!-- CTA Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-6">
-                    <button mat-raised-button color="primary" (click)="downloadCV()"
-                        class="!bg-gradient-to-r !from-primary-600 !to-secondary-600 !text-white !px-6 sm:!px-8 !py-2.5 sm:!py-3 !text-base sm:!text-lg !rounded-full hover:scale-105 transition-transform !w-full sm:!w-auto">
-                        <mat-icon class="!text-xl sm:!text-2xl">download</mat-icon>
-                        <span class="ml-2">Download CV</span>
+                    <button mat-raised-button (click)="downloadCV()"
+                        class="!bg-gradient-to-r !from-primary-600 !to-secondary-600 !text-white !px-6 sm:!px-8 !py-2.5 sm:!py-3 !text-base sm:!text-lg !rounded-full hover:scale-105 transition-transform !w-full sm:!w-auto flex items-center justify-center">
+                        <mat-icon class="!text-xl sm:!text-2xl !mr-4">download</mat-icon>
+                        <span>Download CV</span>
                     </button>
 
                     <button mat-stroked-button (click)="scrollToSection('/contact')"
-                        class="!border-primary-500 !text-primary-400 !px-6 sm:!px-8 !py-2.5 sm:!py-3 !text-base sm:!text-lg !rounded-full hover:!bg-primary-900/20 transition-all !w-full sm:!w-auto">
-                        <mat-icon class="!text-xl sm:!text-2xl">email</mat-icon>
-                        <span class="ml-2">Contact Me</span>
+                        class="!border-primary-500 !text-primary-400 !px-6 sm:!px-8 !py-2.5 sm:!py-3 !text-base sm:!text-lg !rounded-full hover:!bg-primary-900/20 transition-all !w-full sm:!w-auto flex items-center justify-center">
+                        <mat-icon class="!text-xl sm:!text-2xl !mr-2">email</mat-icon>
+                        <span>Contact Me</span>
                     </button>
                 </div>
 
                 <!-- Quick Links -->
-                <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-4">
+                <div class="flex flex-wrap gap-2 sm:gap-4 justify-center lg:justify-start pt-8">
                     @for (link of quickLinks(); track link.label) {
                     <mat-chip (click)="scrollToSection(link.route)"
-                        class="cursor-pointer hover:!bg-primary-900/40 transition-all">
+                        class="!bg-transparent !border !border-gray-700 !text-gray-300 !rounded-lg !px-4 hover:!border-primary-500 hover:!text-white transition-all cursor-pointer">
                         {{ link.label }}
                     </mat-chip>
                     }

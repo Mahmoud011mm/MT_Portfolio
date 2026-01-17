@@ -25,7 +25,7 @@ export class Home {
     protected readonly greeting = signal('Hello, I\'m');
     protected readonly name = signal('Mahmoud Mokhtar Turky');
     protected readonly title = signal('Front-End Developer (Angular)');
-    protected readonly tagline = signal('Passionate developer with expertise in Angular v20, crafting high-performance and responsive web applications.');
+    protected readonly tagline = signal('Passionate developer with +1 year of experience in Angular, crafting high-performance and responsive web applications.');
 
     protected readonly quickLinks = signal([
         { label: 'About Me', route: '/about' },

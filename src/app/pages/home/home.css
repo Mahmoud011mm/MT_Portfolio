@@ -48,3 +48,16 @@ img {
 .group:hover img {
     transform: scale(1.05);
 }
+
+/* Add left padding on larger screens to prevent social icon overlap */
+@media (min-width: 1024px) {
+    :host ::ng-deep .container {
+        padding-left: 120px !important;
+    }
+}
+
+@media (min-width: 1280px) {
+    :host ::ng-deep .container {
+        padding-left: 140px !important;
+    }
+}
