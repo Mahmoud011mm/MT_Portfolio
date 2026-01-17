@@ -1,0 +1,5 @@
+:host {
+    display: block;
+    background: radial-gradient(ellipse at bottom, rgba(6, 182, 212, 0.05), transparent 70%),
+        #0F0F0F;
+}

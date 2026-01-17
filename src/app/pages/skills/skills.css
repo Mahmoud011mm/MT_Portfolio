@@ -1,0 +1,10 @@
+:host {
+    display: block;
+    background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.05), transparent 70%),
+        #0F0F0F;
+}
+
+mat-progress-bar::ng-deep .mdc-linear-progress__bar-inner {
+    border-color: transparent !important;
+    background: linear-gradient(90deg, #7C3AED, #06B6D4) !important;
+}

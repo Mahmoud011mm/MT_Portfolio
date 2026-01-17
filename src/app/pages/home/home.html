@@ -1,0 +1,84 @@
+<div class="min-h-screen flex items-center justify-center pt-20 pb-12 px-4">
+    <div class="container mx-auto max-w-7xl">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Text Content -->
+            <div class="text-center lg:text-left space-y-6 animate-slide-in">
+                <p class="text-primary-400 text-lg sm:text-xl font-medium animate-fade-in">
+                    {{ greeting() }}
+                </p>
+
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-display font-bold leading-tight">
+                    <span
+                        class="bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 bg-clip-text text-transparent animate-gradient bg-200%">
+                        {{ name() }}
+                    </span>
+                </h1>
+
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-display font-semibold text-gray-300">
+                    {{ title() }}
+                </h2>
+
+                <p class="text-base sm:text-lg text-gray-400 max-w-xl">
+                    {{ tagline() }}
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-6">
+                    <button mat-raised-button color="primary" (click)="downloadCV()"
+                        class="!bg-gradient-to-r !from-primary-600 !to-secondary-600 !text-white !px-6 sm:!px-8 !py-2.5 sm:!py-3 !text-base sm:!text-lg !rounded-full hover:scale-105 transition-transform !w-full sm:!w-auto">
+                        <mat-icon class="!text-xl sm:!text-2xl">download</mat-icon>
+                        <span class="ml-2">Download CV</span>
+                    </button>
+
+                    <button mat-stroked-button (click)="scrollToSection('/contact')"
+                        class="!border-primary-500 !text-primary-400 !px-6 sm:!px-8 !py-2.5 sm:!py-3 !text-base sm:!text-lg !rounded-full hover:!bg-primary-900/20 transition-all !w-full sm:!w-auto">
+                        <mat-icon class="!text-xl sm:!text-2xl">email</mat-icon>
+                        <span class="ml-2">Contact Me</span>
+                    </button>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-4">
+                    @for (link of quickLinks(); track link.label) {
+                    <mat-chip (click)="scrollToSection(link.route)"
+                        class="cursor-pointer hover:!bg-primary-900/40 transition-all">
+                        {{ link.label }}
+                    </mat-chip>
+                    }
+                </div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="flex justify-center lg:justify-end animate-fade-in">
+                <div class="relative group">
+                    <!-- Glowing Background -->
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 rounded-full opacity-30 blur-2xl group-hover:opacity-50 transition-opacity animate-pulse">
+                    </div>
+
+                    <!-- Image Container -->
+                    <div class="relative">
+                        <div
+                            class="w-64 h-64 sm:w-72 sm:h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-primary-500/50 shadow-2xl shadow-primary-900/50 group-hover:scale-105 transition-transform duration-500">
+                            <img [src]="profileImage" alt="Profile Picture" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Floating Decoration -->
+                        <div
+                            class="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full opacity-20 blur-xl animate-float">
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-accent-500 to-primary-500 rounded-full opacity-20 blur-xl animate-float"
+                            style="animation-delay: 1s;"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="flex justify-center mt-16 lg:mt-24 animate-bounce">
+            <mat-icon class="text-primary-400 text-4xl">keyboard_arrow_down</mat-icon>
+        </div>
+    </div>
+</div>

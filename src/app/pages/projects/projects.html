@@ -1,0 +1,64 @@
+<div class="min-h-screen pt-24 pb-12 px-4">
+    <div class="container mx-auto max-w-7xl">
+
+        <!-- Page Header -->
+        <div class="text-center mb-12 animate-fade-in">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold mb-4">
+                <span class="bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent">
+                    Projects
+                </span>
+            </h1>
+            <p class="text-base sm:text-xl text-gray-400">
+                Showcase of my recent work
+            </p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 px-2">
+            @for (project of projects(); track project.title) {
+            <mat-card
+                class="!bg-gray-900/50 !backdrop-blur-lg !border !border-primary-900/30 hover:!border-primary-500/50 transition-all group hover:scale-105 animate-slide-up overflow-hidden">
+                <!-- Project Image Placeholder -->
+                <div
+                    class="aspect-video bg-gradient-to-br from-primary-900/30 to-secondary-900/30 flex items-center justify-center overflow-hidden">
+                    <mat-icon
+                        class="!text-6xl sm:!text-8xl text-primary-400/30 group-hover:scale-110 transition-transform">web</mat-icon>
+                </div>
+
+                <mat-card-content class="!p-4 sm:!p-6">
+                    <h3 class="text-xl sm:text-2xl font-display font-bold text-white mb-3">{{ project.title }}</h3>
+                    <p class="text-sm sm:text-base text-gray-400 mb-4">{{ project.description }}</p>
+
+                    <!-- Technologies -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        @for (tech of project.technologies; track tech) {
+                        <mat-chip class="!bg-primary-900/30 !text-primary-300 !text-sm">
+                            {{ tech }}
+                        </mat-chip>
+                        }
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex gap-3">
+                        @if (project.liveUrl) {
+                        <button mat-raised-button color="primary" (click)="openLink(project.liveUrl)"
+                            class="!rounded-full !text-sm sm:!text-base">
+                            <mat-icon class="mr-1">launch</mat-icon>
+                            Live Demo
+                        </button>
+                        }
+                        @if (project.githubUrl) {
+                        <button mat-stroked-button (click)="openLink(project.githubUrl)"
+                            class="!border-gray-600 !text-gray-300 !rounded-full !text-sm sm:!text-base">
+                            <mat-icon class="mr-1">code</mat-icon>
+                            Code
+                        </button>
+                        }
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            }
+        </div>
+
+    </div>
+</div>

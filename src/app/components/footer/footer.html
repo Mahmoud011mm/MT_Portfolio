@@ -1,0 +1,51 @@
+<footer class="bg-gradient-to-b from-gray-900 to-black border-t border-primary-900/30 py-12">
+    <div class="container mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-8">
+            <!-- Brand -->
+            <div class="text-center md:text-left">
+                <h3
+                    class="text-xl sm:text-2xl font-display font-bold bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent mb-4">
+                    Portfolio
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    Crafting amazing digital experiences with modern web technologies.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="text-center">
+                <h4 class="text-base sm:text-lg font-semibold mb-4 text-white">Quick Links</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="/" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Home</a>
+                    <a href="/about" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">About</a>
+                    <a href="/skills" class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Skills</a>
+                    <a href="/projects"
+                        class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Projects</a>
+                    <a href="/contact"
+                        class="text-gray-400 hover:text-primary-400 transition-colors text-sm">Contact</a>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="text-center md:text-right">
+                <h4 class="text-base sm:text-lg font-semibold mb-4 text-white">Connect</h4>
+                <div class="flex gap-4 justify-center md:justify-end">
+                    @for (link of socialLinks; track link.name) {
+                    <a [href]="link.url" target="_blank" rel="noopener noreferrer"
+                        class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary-900/30 hover:bg-primary-600 flex items-center justify-center transition-all hover:scale-110"
+                        [attr.aria-label]="link.name">
+                        <mat-icon class="text-white !text-xl sm:!text-2xl">{{ link.icon }}</mat-icon>
+                    </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-gray-800 pt-8 text-center">
+            <p class="text-gray-500 text-sm">
+                © {{ currentYear }} Portfolio. Built with Angular v20, TailwindCSS, Material & PrimeNG.
+            </p>
+        </div>
+    </div>
+</footer>

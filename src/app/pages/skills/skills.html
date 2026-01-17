@@ -1,0 +1,54 @@
+<div class="min-h-screen pt-24 pb-12 px-4">
+    <div class="container mx-auto max-w-7xl">
+
+        <!-- Page Header -->
+        <div class="text-center mb-12 animate-fade-in">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold mb-4">
+                <span class="bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent">
+                    Skills & Expertise
+                </span>
+            </h1>
+            <p class="text-base sm:text-xl text-gray-400">
+                Technologies and tools I work with
+            </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-12 px-2">
+            @for (category of categories(); track category) {
+            <mat-chip [class.!bg-primary-600]="selectedCategory() === category"
+                [class.!text-white]="selectedCategory() === category" (click)="selectCategory(category)"
+                class="cursor-pointer !text-sm sm:!text-base md:!text-lg !px-4 sm:!px-6 !py-1.5 sm:!py-2 hover:!bg-primary-900/40 transition-all">
+                {{ category }}
+            </mat-chip>
+            }
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 px-2">
+            @for (skill of filteredSkills(); track skill.name) {
+            <mat-card
+                class="!bg-gray-900/50 !backdrop-blur-lg !border !border-primary-900/30 hover:!border-primary-500/50 transition-all hover:scale-105 animate-slide-up">
+                <mat-card-content class="!p-4 sm:!p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-primary-500 to-secondary-500 flex items-center justify-center flex-shrink-0">
+                                <mat-icon class="text-white !text-xl sm:!text-2xl">{{ skill.icon }}</mat-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-white">{{ skill.name }}</h3>
+                                <p class="text-xs sm:text-sm text-gray-400">{{ skill.category }}</p>
+                            </div>
+                        </div>
+                        <span class="text-xl sm:text-2xl font-bold text-primary-400">{{ skill.level }}%</span>
+                    </div>
+                    <mat-progress-bar mode="determinate" [value]="skill.level" class="!h-2 !rounded-full">
+                    </mat-progress-bar>
+                </mat-card-content>
+            </mat-card>
+            }
+        </div>
+
+    </div>
+</div>
